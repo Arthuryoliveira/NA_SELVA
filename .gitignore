@@ -1,0 +1,14 @@
+# PyCharm / IntelliJ
+.idea/
+
+# Ambiente virtual
+.venv/
+
+# Cache do Python
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Banco/Dados gerados
+data/
+*.db

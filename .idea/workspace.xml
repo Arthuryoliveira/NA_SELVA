@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0499565f-520c-4287-8500-f7bd8e641e40" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/NA_SELVA.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Bird_Fly.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Boar.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Boar_Attack.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Boar_Death.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Boar_Run.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/Layer_8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/menu_bg.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/assets/player.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/database.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/game.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/game_over.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/level.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/menu.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/name_entry.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scenes/score.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/bird.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/boar.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/combat.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/hud.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/parallax.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sprites/player.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8
+}]]></component>
+  <component name="ProjectId" id="3A60vTdJyvo9n7UDT87RYPjdjQZ" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.boar.executor": "Run",
+    "Python.main.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "ai.playground.ignore.import.keys.banner.in.settings": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/Linguagem de Programação Aplicada/Aula pratica-Jogo/PythonProject2/NA_SELVA/sprites",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Linguagem de Programação Aplicada\Aula pratica-Jogo\PythonProject2\NA_SELVA\sprites" />
+      <recent name="D:\Linguagem de Programação Aplicada\Aula pratica-Jogo\PythonProject2\NA_SELVA\assets" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Linguagem de Programação Aplicada\Aula pratica-Jogo\PythonProject2\NA_SELVA\scenes" />
+      <recent name="D:\Linguagem de Programação Aplicada\Aula pratica-Jogo\PythonProject2\NA_SELVA\scenes\scenes" />
+      <recent name="D:\Linguagem de Programação Aplicada\Aula pratica-Jogo\PythonProject2\NA_SELVA\scenes\scenes\scenes\scenes" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.30387.173" />
+        <option value="bundled-python-sdk-4762d8aabb82-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.30387.173" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0499565f-520c-4287-8500-f7bd8e641e40" name="Changes" comment="" />
+      <created>1771897944943</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1771897944943</updated>
+      <workItem from="1771897945923" duration="3722000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/NA_SELVA$main.coverage" NAME="main Coverage Results" MODIFIED="1771901403103" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/NA_SELVA$boar.coverage" NAME="boar Coverage Results" MODIFIED="1771901131637" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/sprites" />
+  </component>
+</project>
