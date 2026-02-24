@@ -37,22 +37,91 @@ LAYER_SPEEDS = {
     "Layer_8": 1.00,
 }
 
+
+
+
+
+##
+# =========================
+# BOAR (JAVALI)
+# =========================
+
+# Arquivos dos spritesheets
 BOAR_RUN_SPRITESHEET = "Boar_Run.png"
 BOAR_ATTACK_SPRITESHEET = "Boar_Attack.png"
 BOAR_DEAD_SPRITESHEET = "Boar_Death.png"
-BOAR_SPRITE_COLS = 6
-BOAR_SPRITE_ROWS = 4
-BOAR_ROW = 2
-BOAR_SCALE = 1.0
-BOAR_HITBOX_SHRINK = 6
+
+# -------------------------
+# GRADE DO SPRITESHEET
+# -------------------------
+# Sua imagem tem:
+# 5 colunas (frames por animação)
+# 4 linhas (tipos de animação)
+
+BOAR_SPRITE_COLS = 5      # <- NÃO mudar (confirmado pela imagem)
+BOAR_SPRITE_ROWS = 4     # <- NÃO mudar (confirmado pela imagem)
+
+# Qual linha usar (começa do zero):
+# 0 = idle
+# 1 = correr  ✅
+# 2 = ataque
+# 3 = morte
+BOAR_ROW = 2              # <- ESTA É A LINHA DO RUN
+
+# --- DEATH (morte) ---
+BOAR_DEAD_COLS = 4
+BOAR_DEAD_ROWS = 4
+BOAR_DEAD_ROW = 2       # 3ª linha (começa do zero)
+
+# -------------------------
+# TAMANHO DO BOAR
+# -------------------------
+# 1.0 = tamanho original
+# Se ficar pequeno, teste 1.2 ou 1.4
+BOAR_SCALE = 1.5          # <- MUDE AQUI SE PRECISAR
+
+# -------------------------
+# COLISÃO
+# -------------------------
+# Quanto maior, menor a área de colisão
+BOAR_HITBOX_SHRINK = 6    # <- AJUSTE FINO DE COLISÃO
+
+# -------------------------
+# TEMPOS (pode deixar)
+# -------------------------
 BOAR_ATTACK_TIME = 0.35
-BOAR_DEAD_TIME = 0.60
+BOAR_DEAD_TIME = 0.0
+
+# -------------------------
+# SPAWN E VELOCIDADE
+# -------------------------
 BOAR_SPAWN_PER_SEC = 0.60
 BOAR_SPEED_FACTOR = 0.4
+##
+
+
+
+
+
+
+
+
+#BOAR_RUN_SPRITESHEET = "Boar_Run.png"
+#BOAR_ATTACK_SPRITESHEET = "Boar_Attack.png"
+#BOAR_DEAD_SPRITESHEET = "Boar_Death.png"
+#BOAR_SPRITE_COLS = 6
+#BOAR_SPRITE_ROWS = 4
+#BOAR_ROW = 2
+#BOAR_SCALE = 1.0
+#BOAR_HITBOX_SHRINK = 6
+#BOAR_ATTACK_TIME = 0.35
+##BOAR_DEAD_TIME = 0.60
+#BOAR_SPAWN_PER_SEC = 0.60
+#BOAR_SPEED_FACTOR = 0.4
 
 BIRD_FLY_SPRITESHEET = "Bird_Fly.png"
-BIRD_SPRITE_COLS = 6
-BIRD_SPRITE_ROWS = 4
+BIRD_SPRITE_COLS = 2
+BIRD_SPRITE_ROWS = 1
 BIRD_ROW = 2
 BIRD_SCALE = 1.0
 BIRD_HITBOX_SHRINK = 8

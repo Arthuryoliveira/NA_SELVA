@@ -5,6 +5,7 @@ from settings import (
     ASSETS_DIR, WORLD_SPEED,
     BOAR_RUN_SPRITESHEET, BOAR_ATTACK_SPRITESHEET, BOAR_DEAD_SPRITESHEET,
     BOAR_SPRITE_COLS, BOAR_SPRITE_ROWS, BOAR_ROW,
+    BOAR_DEAD_COLS, BOAR_DEAD_ROWS, BOAR_DEAD_ROW,
     BOAR_SCALE, BOAR_SPEED_FACTOR,
     BOAR_HITBOX_SHRINK,
     BOAR_DEAD_TIME
@@ -24,7 +25,9 @@ class Boar(pygame.sprite.Sprite):
 
         self.run_frames = self._load_row(BOAR_RUN_SPRITESHEET)
         self.attack_frames = self._load_row(BOAR_ATTACK_SPRITESHEET) or self.run_frames
-        self.dead_frames = self._load_row(BOAR_DEAD_SPRITESHEET) or self.run_frames
+        self.dead_frames = self._load_row_custom(
+            BOAR_DEAD_SPRITESHEET, BOAR_DEAD_COLS, BOAR_DEAD_ROWS, BOAR_DEAD_ROW
+        ) or self.run_frames
 
         self.frames = self.run_frames
         self.image = self.frames[0]
@@ -51,6 +54,37 @@ class Boar(pygame.sprite.Sprite):
             frames.append(frame)
         return frames
 
+    def _load_row_custom(self, filename, cols, rows, row):
+        path = os.path.join(ASSETS_DIR, filename)
+        if not os.path.exists(path):
+            surf = pygame.Surface((64, 64), pygame.SRCALPHA)
+            return [surf]
+
+        sheet = pygame.image.load(path).convert_alpha()
+        fw = sheet.get_width() // cols
+        fh = sheet.get_height() // rows
+
+        # segurança: se row inválida, usa 0
+        if row < 0 or row >= rows:
+            row = 0
+
+        frames = []
+        for c in range(cols):
+            r = pygame.Rect(c * fw, row * fh, fw, fh)
+            frame = pygame.Surface((fw, fh), pygame.SRCALPHA)
+            frame.blit(sheet, (0, 0), r)
+
+            if BOAR_SCALE != 1.0:
+                frame = pygame.transform.scale(
+                    frame, (int(fw * BOAR_SCALE), int(fh * BOAR_SCALE))
+                )
+
+            frames.append(frame)
+
+        return frames
+
+
+
     def _update_hitbox(self):
         self.hitbox = self.rect.copy()
         self.hitbox.inflate_ip(-BOAR_HITBOX_SHRINK * 2, -BOAR_HITBOX_SHRINK * 2)
@@ -58,8 +92,8 @@ class Boar(pygame.sprite.Sprite):
     def set_dead(self):
         if self.state != "dead":
             self.state = "dead"
-            self.timer = 0.0
-            self.frames = self.dead_frames
+            self.image = self.dead_frames[0]
+            self.frames = [self.image]
             self.anim_i = 0
             self.anim_t = 0.0
 
