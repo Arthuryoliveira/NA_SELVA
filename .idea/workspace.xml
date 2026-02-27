@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0499565f-520c-4287-8500-f7bd8e641e40" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/level.py" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/level.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scenes/menu.py" beforeDir="false" afterPath="$PROJECT_DIR$/scenes/menu.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sprites/boar.py" beforeDir="false" afterPath="$PROJECT_DIR$/sprites/boar.py" afterDir="false" />
-    </list>
+    <list default="true" id="0499565f-520c-4287-8500-f7bd8e641e40" name="Changes" comment="Boar em movimento, variando tempo de aparição" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -98,6 +92,15 @@
       <updated>1771897944943</updated>
       <workItem from="1771897945923" duration="6178000" />
     </task>
+    <task id="LOCAL-00001" summary="Boar em movimento, variando tempo de aparição">
+      <option name="closed" value="true" />
+      <created>1772155987809</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1772155987809</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -105,7 +108,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="boar ok" />
-    <option name="LAST_COMMIT_MESSAGE" value="boar ok" />
+    <MESSAGE value="Boar em movimento, variando tempo de aparição" />
+    <option name="LAST_COMMIT_MESSAGE" value="Boar em movimento, variando tempo de aparição" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/NA_SELVA$settings.coverage" NAME="settings Coverage Results" MODIFIED="1772152593422" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
