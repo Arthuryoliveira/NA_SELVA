@@ -51,6 +51,36 @@ BOAR_RUN_SPRITESHEET = "Boar_Run.png"
 BOAR_ATTACK_SPRITESHEET = "Boar_Attack.png"
 BOAR_DEAD_SPRITESHEET = "Boar_Death.png"
 
+# =========================
+# BOAR - SPAWN VARIÁVEL E PROGRESSIVO
+# =========================
+
+# Intervalo inicial de spawn (segundos)
+BOAR_SPAWN_MIN_START = 1.2   # mínimo no início
+BOAR_SPAWN_MAX_START = 2.5   # máximo no início
+
+# Intervalo mínimo possível (limite da dificuldade)
+BOAR_SPAWN_MIN_LIMIT = 0.5
+BOAR_SPAWN_MAX_LIMIT = 1.2
+
+# A cada X segundos, o spawn fica mais rápido
+BOAR_SPAWN_DECREASE_EVERY = 12.0  # segundos
+
+# Quanto diminui por etapa
+BOAR_SPAWN_STEP = 0.15
+
+# =========================
+# BOAR - DIFICULDADE PROGRESSIVA
+# =========================
+
+# A cada X segundos, a velocidade aumenta um pouco
+BOAR_SPEED_INCREASE_EVERY = 6.0   # segundos
+
+# Quanto aumenta por etapa
+BOAR_SPEED_STEP = 0.12             # 8% mais rápido a cada etapa
+
+# Limite máximo de velocidade (multiplicador)
+BOAR_SPEED_MAX_MULT = 2.5          # no máximo 2x a velocidade base
 # -------------------------
 # GRADE DO SPRITESHEET
 # -------------------------

@@ -1,7 +1,7 @@
 import pygame
 from settings import (
     MENU_WIDTH, MENU_HEIGHT,
-    BOAR_SPAWN_PER_SEC, BIRD_SPAWN_PER_SEC,
+    BIRD_SPAWN_PER_SEC,
     TOP_N
 )
 from sprites.parallax import ParallaxBackground
@@ -34,20 +34,35 @@ class LevelScene:
         self.kills = 0
         self.dead = False
 
-        self.SPAWN_BOAR = pygame.USEREVENT + 10
         self.SPAWN_BIRD = pygame.USEREVENT + 11
-
-        boar_ms = int(1000 / BOAR_SPAWN_PER_SEC) if BOAR_SPAWN_PER_SEC > 0 else 9999999
         bird_ms = int(1000 / BIRD_SPAWN_PER_SEC) if BIRD_SPAWN_PER_SEC > 0 else 9999999
 
-        pygame.time.set_timer(self.SPAWN_BOAR, boar_ms)
         pygame.time.set_timer(self.SPAWN_BIRD, bird_ms)
+        # spawn manual do boar (variado)
+        self.boar_spawn_timer = 0.0
+        self.boar_next_spawn = self._next_boar_spawn_time()
+
+    def _next_boar_spawn_time(self):
+        from settings import (
+            BOAR_SPAWN_MIN_START, BOAR_SPAWN_MAX_START,
+            BOAR_SPAWN_MIN_LIMIT, BOAR_SPAWN_MAX_LIMIT,
+            BOAR_SPAWN_DECREASE_EVERY, BOAR_SPAWN_STEP
+        )
+        import random
+
+        levels = int(self.time_elapsed // BOAR_SPAWN_DECREASE_EVERY)
+
+        min_spawn = BOAR_SPAWN_MIN_START - (levels * BOAR_SPAWN_STEP)
+        max_spawn = BOAR_SPAWN_MAX_START - (levels * BOAR_SPAWN_STEP)
+
+        min_spawn = max(min_spawn, BOAR_SPAWN_MIN_LIMIT)
+        max_spawn = max(max_spawn, BOAR_SPAWN_MAX_LIMIT)
+
+        return random.uniform(min_spawn, max_spawn)
 
     def handle_events(self, events):
         for e in events:
-            if e.type == self.SPAWN_BOAR:
-                self.boars.add(Boar(self.ground_y, self.screen_w))
-            elif e.type == self.SPAWN_BIRD:
+            if e.type == self.SPAWN_BIRD:
                 self.birds.add(Bird(self.screen_w))
 
     def update(self, dt):
@@ -55,6 +70,15 @@ class LevelScene:
             return
 
         self.time_elapsed += dt
+
+        # -------------------------
+        # SPAWN VARIÁVEL DO BOAR
+        # -------------------------
+        self.boar_spawn_timer += dt
+        if self.boar_spawn_timer >= self.boar_next_spawn:
+            self.boar_spawn_timer = 0.0
+            self.boars.add(Boar(self.ground_y, self.screen_w, self.time_elapsed))
+            self.boar_next_spawn = self._next_boar_spawn_time()
 
         self.bg.update(dt)
 

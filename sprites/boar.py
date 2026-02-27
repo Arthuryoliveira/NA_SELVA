@@ -7,12 +7,13 @@ from settings import (
     BOAR_SPRITE_COLS, BOAR_SPRITE_ROWS, BOAR_ROW,
     BOAR_DEAD_COLS, BOAR_DEAD_ROWS, BOAR_DEAD_ROW,
     BOAR_SCALE, BOAR_SPEED_FACTOR,
+    BOAR_SPEED_INCREASE_EVERY, BOAR_SPEED_STEP, BOAR_SPEED_MAX_MULT,
     BOAR_HITBOX_SHRINK,
     BOAR_DEAD_TIME
 )
 
 class Boar(pygame.sprite.Sprite):
-    def __init__(self, ground_y, screen_w):
+    def __init__(self, ground_y, screen_w, game_time):
         super().__init__()
         self.ground_y = ground_y
         self.screen_w = screen_w
@@ -34,7 +35,20 @@ class Boar(pygame.sprite.Sprite):
         self.rect = self.image.get_rect(midbottom=(screen_w + 120, ground_y))
         self._update_hitbox()
 
-        self.speed = WORLD_SPEED * BOAR_SPEED_FACTOR
+        # -------------------------
+        # VELOCIDADE PROGRESSIVA
+        # -------------------------
+
+        # quantos "níveis" de dificuldade já passaram
+        levels = int(game_time // BOAR_SPEED_INCREASE_EVERY)
+
+        # multiplicador baseado no tempo
+        time_mult = 1.0 + (levels * BOAR_SPEED_STEP)
+
+        # limita a velocidade máxima
+        time_mult = min(time_mult, BOAR_SPEED_MAX_MULT)
+
+        self.speed = WORLD_SPEED * BOAR_SPEED_FACTOR * time_mult
 
     def _load_row(self, filename):
         path = os.path.join(ASSETS_DIR, filename)

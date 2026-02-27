@@ -29,12 +29,15 @@ class MenuScene:
 
     def confirm(self):
         choice = self.options[self.index]
+
         if choice == "Iniciar":
             from scenes.level import LevelScene
             self.game.change_scene(LevelScene(self.game))
+
         elif choice == "Score":
-            from scenes import ScoreScene
+            from scenes.score import ScoreScene
             self.game.change_scene(ScoreScene(self.game))
+
         elif choice == "Sair":
             self.game.running = False
 
