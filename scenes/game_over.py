@@ -13,7 +13,7 @@ class GameOverScene:
     def handle_events(self, events):
         for e in events:
             if e.type == pygame.KEYDOWN and e.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
-                from scenes import MenuScene
+                from scenes.menu import MenuScene
                 self.game.set_window(MENU_WIDTH, MENU_HEIGHT)
                 self.game.change_scene(MenuScene(self.game))
 

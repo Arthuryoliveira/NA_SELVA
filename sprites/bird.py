@@ -1,48 +1,41 @@
-
 import os
 import random
 import pygame
 from settings import (
     ASSETS_DIR, WORLD_SPEED,
     BIRD_FLY_SPRITESHEET,
-    BIRD_SPRITE_COLS, BIRD_SPRITE_ROWS, BIRD_ROW,
     BIRD_SCALE, BIRD_SPEED_FACTOR,
     BIRD_HITBOX_SHRINK,
-    BIRD_Y_MIN, BIRD_Y_MAX
+    BIRD_Y_FIXED,
+    BIRD_SPAWN_X_MIN, BIRD_SPAWN_X_MAX
 )
 
 class Bird(pygame.sprite.Sprite):
     def __init__(self, screen_w):
         super().__init__()
-        self.frames = self._load_row(BIRD_FLY_SPRITESHEET)
-        self.anim_t = 0.0
-        self.anim_i = 0
-        self.anim_speed = 0.08
 
-        y = random.randint(BIRD_Y_MIN, BIRD_Y_MAX)
-        self.image = self.frames[0]
-        self.rect = self.image.get_rect(midleft=(screen_w + 120, y))
-        self._update_hitbox()
+        # imagem única (sem animação)
+        path = os.path.join(ASSETS_DIR, BIRD_FLY_SPRITESHEET)
+        if os.path.exists(path):
+            img = pygame.image.load(path).convert_alpha()
+        else:
+            img = pygame.Surface((48, 48), pygame.SRCALPHA)  # fallback
+
+        if BIRD_SCALE != 1.0:
+            w, h = img.get_width(), img.get_height()
+            img = pygame.transform.scale(img, (int(w * BIRD_SCALE), int(h * BIRD_SCALE)))
+
+        self.image = img
+
+        # Y fixo (não varia)
+        y = int(BIRD_Y_FIXED)
+
+        # X pode variar só na "distância de entrada"
+        spawn_offset_x = random.randint(int(BIRD_SPAWN_X_MIN), int(BIRD_SPAWN_X_MAX))
+        self.rect = self.image.get_rect(midleft=(screen_w + spawn_offset_x, y))
 
         self.speed = WORLD_SPEED * BIRD_SPEED_FACTOR
-
-    def _load_row(self, filename):
-        path = os.path.join(ASSETS_DIR, filename)
-        if not os.path.exists(path):
-            surf = pygame.Surface((48, 48), pygame.SRCALPHA)
-            return [surf]
-        sheet = pygame.image.load(path).convert_alpha()
-        fw = sheet.get_width() // BIRD_SPRITE_COLS
-        fh = sheet.get_height() // BIRD_SPRITE_ROWS
-        frames = []
-        for c in range(BIRD_SPRITE_COLS):
-            r = pygame.Rect(c * fw, BIRD_ROW * fh, fw, fh)
-            frame = pygame.Surface((fw, fh), pygame.SRCALPHA)
-            frame.blit(sheet, (0, 0), r)
-            if BIRD_SCALE != 1.0:
-                frame = pygame.transform.scale(frame, (int(fw * BIRD_SCALE), int(fh * BIRD_SCALE)))
-            frames.append(frame)
-        return frames
+        self._update_hitbox()
 
     def _update_hitbox(self):
         self.hitbox = self.rect.copy()
@@ -50,13 +43,6 @@ class Bird(pygame.sprite.Sprite):
 
     def update(self, dt):
         self.rect.x -= int(self.speed * dt)
-
-        self.anim_t += dt
-        if self.anim_t >= self.anim_speed:
-            self.anim_t = 0.0
-            self.anim_i = (self.anim_i + 1) % len(self.frames)
-            self.image = self.frames[self.anim_i]
-
         self._update_hitbox()
 
         if self.rect.right < 0:

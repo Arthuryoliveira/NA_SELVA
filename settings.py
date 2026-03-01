@@ -41,6 +41,12 @@ LAYER_SPEEDS = {
 
 
 
+
+
+
+
+
+
 ##
 # =========================
 # BOAR (JAVALI)
@@ -60,11 +66,11 @@ BOAR_SPAWN_MIN_START = 1.2   # mínimo no início
 BOAR_SPAWN_MAX_START = 2.5   # máximo no início
 
 # Intervalo mínimo possível (limite da dificuldade)
-BOAR_SPAWN_MIN_LIMIT = 0.5
-BOAR_SPAWN_MAX_LIMIT = 1.2
+BOAR_SPAWN_MIN_LIMIT = 1.8
+BOAR_SPAWN_MAX_LIMIT = 5
 
 # A cada X segundos, o spawn fica mais rápido
-BOAR_SPAWN_DECREASE_EVERY = 12.0  # segundos
+BOAR_SPAWN_DECREASE_EVERY = 10.0  # segundos
 
 # Quanto diminui por etapa
 BOAR_SPAWN_STEP = 0.15
@@ -80,7 +86,7 @@ BOAR_SPEED_INCREASE_EVERY = 6.0   # segundos
 BOAR_SPEED_STEP = 0.12             # 8% mais rápido a cada etapa
 
 # Limite máximo de velocidade (multiplicador)
-BOAR_SPEED_MAX_MULT = 2.5          # no máximo 2x a velocidade base
+BOAR_SPEED_MAX_MULT = 100          # no máximo 2x a velocidade base
 # -------------------------
 # GRADE DO SPRITESHEET
 # -------------------------
@@ -128,15 +134,6 @@ BOAR_DEAD_TIME = 0.0
 BOAR_SPAWN_PER_SEC = 0.60
 BOAR_SPEED_FACTOR = 0.4
 ##
-
-
-
-
-
-
-
-
-#BOAR_RUN_SPRITESHEET = "Boar_Run.png"
 #BOAR_ATTACK_SPRITESHEET = "Boar_Attack.png"
 #BOAR_DEAD_SPRITESHEET = "Boar_Death.png"
 #BOAR_SPRITE_COLS = 6
@@ -149,16 +146,31 @@ BOAR_SPEED_FACTOR = 0.4
 #BOAR_SPAWN_PER_SEC = 0.60
 #BOAR_SPEED_FACTOR = 0.4
 
-BIRD_FLY_SPRITESHEET = "Bird_Fly.png"
-BIRD_SPRITE_COLS = 2
-BIRD_SPRITE_ROWS = 1
-BIRD_ROW = 2
-BIRD_SCALE = 1.0
-BIRD_HITBOX_SHRINK = 8
-BIRD_SPAWN_PER_SEC = 0.35
-BIRD_SPEED_FACTOR = 0.2
-BIRD_Y_MIN = 40
-BIRD_Y_MAX = 140
+
+# =========================
+# BIRD (FIXO)
+# =========================
+BIRD_FLY_SPRITESHEET = "Bird_Fly.png"  # <- mantém esse nome
+
+BIRD_SCALE = 0.1
+BIRD_HITBOX_SHRINK = 10
+BIRD_SPEED_FACTOR = 0.8
+
+# Spawn fixo
+BIRD_SPAWN_SECONDS = 5.0
+
+# Altura fixa (sem variar no Y)
+BIRD_Y_FIXED = 80   # <- MUDE AQUI para subir/descer o pássaro
+
+# (Opcional) spawn com offset no X (varia só o ponto de entrada)
+BIRD_SPAWN_X_MIN = 220
+BIRD_SPAWN_X_MAX = 220
+
+
+# Spawn do pássaro (em segundos)
+BIRD_SPAWN_MIN = 5.0
+BIRD_SPAWN_MAX = 10.0
+
 
 PLAYER_SPRITESHEET = "player.png"
 PLAYER_SPRITE_COLS = 1
